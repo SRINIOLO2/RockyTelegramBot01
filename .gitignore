@@ -2,5 +2,8 @@ node_modules/
 dist/
 data/
 .env
+token.json
+*.pem
+*.key
 .DS_Store
 .agents/

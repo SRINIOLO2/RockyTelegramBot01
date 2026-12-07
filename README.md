@@ -109,7 +109,25 @@ docker compose up -d
 
 ---
 
-## 🎨 Credits & Attribution
-- **Creator**: This application was created by AI (Gemini) using the **Antigravity 2.0** agentic coding platform.
-- **Designer Attribution**: Designed by a transgender person.
-- **Core Tools**: Built using Node.js, TypeScript, Telegraf, and the Spotify Web API.
+## 🎨 Credits, Attribution & Solo Recovery
+
+### Manual Spotify OAuth & DockHand Recovery
+1. Verify container runs behind `spotify.deertraps.online/callback` (Cloudflare Tunnel -> SputnikX `:3000`).
+2. Obtain/rotate `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and update encrypted env vars in [DockHand](http://192.168.86.22:30329) before redeploying.
+3. Send `/login` in Telegram if `data/tokens.json` expires or is reset.
+
+---
+
+## Honor, Land Acknowledgment, Authorship & Attribution
+
+> "Intellectual Property is a lie, but attribution is an honor"
+
+**Land Acknowledgment:** This project was created on the ancestral, traditional, and unceded homelands of the Mutsun, Tamien, Chochenyo, and Ohlone peoples. We honor their enduring stewardship, sovereignty, and living presence.
+
+**Authorship:** This software was designed by a transgender person.
+
+**AI Transparency:** Developed collaboratively by Sasha R with AI architectural, coding, and verification assistance (`Antigravity 2.0`), reviewed through local build checks.
+
+**Attribution:** Built with gratitude to the Node.js, TypeScript, Telegraf, Express, and Spotify Web API communities documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+**Licensing:** Copyright (c) 2026 Sasha R — MIT License ([LICENSE](LICENSE)). Third-party component licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
