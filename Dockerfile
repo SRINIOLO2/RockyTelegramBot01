@@ -1,5 +1,5 @@
 # Stage 1: Build TypeScript code
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 COPY package*.json ./
@@ -10,7 +10,7 @@ COPY src/ ./src
 RUN npm run build
 
 # Stage 2: Production runtime environment
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
