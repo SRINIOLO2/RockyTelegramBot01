@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    name: Build, Compose & Hygiene Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build TypeScript
+        run: npm run build
+
+      - name: Validate compose.yaml
+        run: docker compose -f compose.yaml config -q
+        env:
+          TELEGRAM_BOT_TOKEN: ci-placeholder-token
+
+      - name: Reject tracked secret-like files
+        run: |
+          if git ls-files | grep -E '\.(pem|key)$|(^|/)\.env$'; then
+            echo "ERROR: Secret-like file is tracked in git."
+            exit 1
+          fi
